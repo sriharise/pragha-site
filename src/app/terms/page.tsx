@@ -1,5 +1,7 @@
 // FILE: src/app/terms/page.tsx
 
+import Link from 'next/link';
+
 const TermsPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {
     month: 'long',
@@ -132,9 +134,9 @@ const TermsPage = () => {
               </span>
               <span className="block">
                 🌿{' '}
-                <a className="underline" href="/#contact">
+                <Link className="underline" href="/#contact">
                   www.pragha.in
-                </a>
+                </Link>
               </span>
             </p>
           </section>

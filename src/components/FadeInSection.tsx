@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 type FadeInSectionProps = {
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
   className?: string;
   children: ReactNode;
   once?: boolean;
@@ -50,10 +50,10 @@ const FadeInSection = ({
 
   const composedClassName = ['animate-fade-in-up', className].filter(Boolean).join(' ');
 
-  const Tag = Component as any;
+  const Tag = Component as React.ElementType;
 
   return (
-    <Tag ref={ref as any} className={composedClassName} {...(rest as Record<string, unknown>)}>
+    <Tag ref={ref} className={composedClassName} {...rest}>
       {children}
     </Tag>
   );

@@ -18,6 +18,7 @@ const ContactForm = ({
   className = '',
 }: ContactFormProps) => {
   const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? '/api/contact';
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -27,6 +28,13 @@ const ContactForm = ({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!recaptchaSiteKey) {
+      setStatus('error');
+      setFeedbackMessage('The contact form is temporarily unavailable. Please try again later.');
+      return;
+    }
+
     setStatus('submitting');
 
     const recaptchaToken = recaptchaRef.current?.getValue();
@@ -56,7 +64,7 @@ const ContactForm = ({
         setStatus('error');
         setFeedbackMessage(result.message || 'An unknown error occurred.');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
       setFeedbackMessage('Failed to send message. Please try again later.');
       recaptchaRef.current?.reset();
@@ -116,13 +124,19 @@ const ContactForm = ({
         </div>
 
         <div className="flex justify-center">
-          <ReCAPTCHA ref={recaptchaRef} sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} />
+          {recaptchaSiteKey ? (
+            <ReCAPTCHA ref={recaptchaRef} sitekey={recaptchaSiteKey} />
+          ) : (
+            <p className="text-center text-brand-accent" role="status">
+              The contact form is temporarily unavailable. Please try again later.
+            </p>
+          )}
         </div>
 
         <div>
           <button
             type="submit"
-            disabled={status === 'submitting'}
+            disabled={!recaptchaSiteKey || status === 'submitting'}
             className="w-full flex justify-center rounded-full bg-brand-primary px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-secondary disabled:bg-brand-primary/40"
           >
             {status === 'submitting' ? 'Sending...' : 'Submit'}

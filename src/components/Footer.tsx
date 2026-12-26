@@ -1,6 +1,3 @@
-// FILE: src/components/Footer.tsx
-// CREATE THIS NEW FILE at src/components/Footer.tsx
-
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -56,7 +53,13 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 py-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="Pragha logo" width={48} height={48} className="h-12 w-12" />
+            <Image
+              src="/logo.png"
+              alt="Pragha logo"
+              width={587}
+              height={574}
+              className="h-12 w-auto"
+            />
             <div>
               <p className="font-heading text-[1.36rem]">Pragha</p>
               <p className="text-[0.61rem] tracking-[0.35em] text-brand-secondary">

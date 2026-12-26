@@ -1,6 +1,3 @@
-// FILE: src/components/GoogleAnalytics.tsx
-// CREATE THIS NEW FILE. It will handle the Google Analytics scripts.
-
 import Script from 'next/script';
 
 const GoogleAnalytics = () => {
@@ -33,5 +30,3 @@ const GoogleAnalytics = () => {
 };
 
 export default GoogleAnalytics;
-
-// --- END OF FILE: src/components/GoogleAnalytics.tsx ---

@@ -1,8 +1,5 @@
 'use client';
 
-// FILE: src/components/Header.tsx
-// This code belongs in its own file at src/components/Header.tsx
-
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,22 +23,21 @@ const Header = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative flex items-center justify-between py-4">
           <div className="sm:flex items-center">
-            {/* Logo */}
             <Link href="/">
               <Image
-                src="/logo.png" // Assumes logo.png is in the /public folder
+                src="/logo.png"
                 alt="Pragha Organics Logo"
-                width={100}
-                height={40}
-                priority
+                width={587}
+                height={574}
+                className="h-[53px] w-auto"
+                loading="eager"
               />
             </Link>
             <p className="sm:ml-4 text-sm italic text-slate-500">
-                ...pure, as its powerful
+                ...farm to roots of hair
             </p>
           </div>
 
-          {/* Navigation Links */}
           <nav className="hidden sm:flex items-center gap-6 sm:gap-8">
             {navLinks.map((link) => (
               <Link

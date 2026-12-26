@@ -1,5 +1,3 @@
-// FILE: src/app/terms/page.tsx
-
 import Link from 'next/link';
 
 const TermsPage = () => {

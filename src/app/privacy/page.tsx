@@ -1,5 +1,3 @@
-// FILE: src/app/privacy/page.tsx
-
 const PrivacyPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {
     month: 'long',

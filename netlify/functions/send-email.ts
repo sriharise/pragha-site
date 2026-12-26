@@ -35,7 +35,6 @@ const handler: Handler = async (event: HandlerEvent) => {
     const body = JSON.parse(event.body || '{}');
     const { name, email, message, recaptchaToken } = body;
 
-    // --- reCAPTCHA Verification ---
     if (!recaptchaToken) {
       return { statusCode: 400, body: JSON.stringify({ message: 'reCAPTCHA token is missing.' }) };
     }
@@ -51,18 +50,15 @@ const handler: Handler = async (event: HandlerEvent) => {
     if (!recaptchaData.success) {
       return { statusCode: 400, body: JSON.stringify({ message: 'reCAPTCHA verification failed.' }) };
     }
-    // --- End of reCAPTCHA Verification ---
-
     if (!name || !email || !message) {
       return { statusCode: 400, body: JSON.stringify({ message: 'Missing required fields' }) };
     }
 
-    // --- Send the email using Resend with better error handling ---
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Pragha Organics Website <contact@emails.pragha.in>',
       to: 'praghaorganics@gmail.com',
       subject: `New Enquiry from ${name}`,
-      replyTo: email, // Set the user's email as the reply-to address
+      replyTo: email,
       html: `
         <p>You have a new contact form submission:</p>
         <p><strong>Name:</strong> ${name}</p>
@@ -72,7 +68,6 @@ const handler: Handler = async (event: HandlerEvent) => {
       `,
     });
 
-    // If Resend returned an error, log it and return a 500 status
     if (error) {
       console.error({ message: "Resend API Error", error });
       return {
@@ -80,9 +75,6 @@ const handler: Handler = async (event: HandlerEvent) => {
         body: JSON.stringify({ message: error.message || 'Failed to send email.' }),
       };
     }
-
-    // If successful, log the success data
-    console.log({ message: "Email sent successfully via Resend", data });
 
     return { statusCode: 200, body: JSON.stringify({ message: 'Message sent successfully!' }) };
 
@@ -93,5 +85,3 @@ const handler: Handler = async (event: HandlerEvent) => {
 };
 
 export { handler };
-
-// --- END OF FILE: netlify/functions/send-email.ts ---

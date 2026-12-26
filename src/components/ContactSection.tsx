@@ -1,5 +1,3 @@
-// FILE: src/components/ContactSection.tsx
-
 import ContactForm from '@/components/ContactForm';
 import FadeInSection from '@/components/FadeInSection';
 
@@ -25,8 +23,9 @@ const ContactSection = () => {
             Contact
           </span>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl text-brand-primary">
-            Let’s personalise your Pragha ritual.
+            Have Questions About Our Products?
           </h2>
+          <p>We&apos;re happy to help you learn more about Pragha&apos;s herbal hair oils and find the right product for your hair care routine.</p>
         </FadeInSection>
 
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
@@ -47,16 +46,6 @@ const ContactSection = () => {
                 </li>
               ))}
             </ul>
-{/* 
-            <div className="mt-8 rounded-2xl bg-white/80 p-6 shadow-inner">
-              <h4 className="font-heading text-lg text-brand-primary">Visit our studio</h4>
-              <p className="mt-2 text-sm text-brand-primary/70">
-                Pragha Organics, 14 Greenway Avenue, Chennai 600041, India
-              </p>
-              <p className="mt-3 text-xs uppercase tracking-[0.3em] text-brand-primary/50">
-                Visits by appointment only
-              </p>
-            </div> */}
           </FadeInSection>
 
           <ContactForm heading="Send us a message" className="h-full" />

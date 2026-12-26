@@ -1,5 +1,3 @@
-// FILE: src/components/StickyCtaButton.tsx
-
 const whatsappNumber = '918610437893';
 
 const WhatsAppIcon = () => (

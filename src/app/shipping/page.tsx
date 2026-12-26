@@ -1,5 +1,3 @@
-// FILE: src/app/shipping/page.tsx
-
 const ShippingPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {
     month: 'long',

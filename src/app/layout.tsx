@@ -1,14 +1,9 @@
-// FILE: src/app/layout.tsx
-// This file has been updated with comprehensive meta tags.
-
 import type { Metadata } from 'next';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import './globals.css';
 
-// --- SEO METADATA ---
-// Enhanced meta configuration for search, social, and sharing.
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pragha.in'),
   title: {

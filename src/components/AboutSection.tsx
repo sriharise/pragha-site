@@ -1,16 +1,14 @@
-// FILE: src/components/AboutSection.tsx
-
 import Image from 'next/image';
 import FadeInSection from '@/components/FadeInSection';
 
 const pillars = [
   {
-    title: 'Slow-crafted in micro batches',
-    description: 'Each bottle is crafted with care, blending the finest botanical extracts and organic oils.',
+    title: 'Crafted in Small Batches',
+    description: 'We prepare our oils in small batches, giving attention to the ingredients, blending and freshness in every bottle.',
   },
   {
-    title: 'Transparent sourcing',
-    description: 'Every ingredient is handpicked with care from our lush farms in Tamil Nadu, ensuring purity, freshness, and authenticity.',
+    title: 'Inspired by Our Roots',
+    description: 'Our ingredients draw inspiration from traditional herbal practices and the natural richness of Tamil Nadu, bringing heritage and everyday care together.',
   },
 ];
 
@@ -21,13 +19,16 @@ const AboutSection = () => {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <FadeInSection as="div" className="space-y-6">
             <span className="inline-flex items-center rounded-full bg-brand-secondary/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-brand-primary">
-              About Pragha
+              ABOUT PRAGHA
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl text-brand-primary">
-              Ancient botanicals, elevated for today’s self-care rituals.
+              Rooted in Nature. Made with Care.
             </h2>
             <p className="text-lg text-brand-primary/80">
-              Pragha began in our farm grown herbs, where oils simmered with hibiscus petals and curry leaves. We honour that legacy with modern cold-press techniques, delivering a sensorial experience that still feels like home.
+              At Pragha, our story begins with the wisdom of traditional herbal care and the richness of nature. Inspired by the herbs grown on our farms in Tamil Nadu, we bring together time-honoured ingredients and thoughtful preparation to create hair care that feels close to home.
+            </p>
+            <p className="text-lg text-brand-primary/80">
+              From nourishing botanicals to carefully prepared oils, every blend reflects our belief in simple, nature-inspired self-care.
             </p>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {pillars.map((pillar) => (
@@ -40,13 +41,13 @@ const AboutSection = () => {
           </FadeInSection>
 
           <FadeInSection as="div" className="relative mx-auto w-full max-w-lg">
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl">
               <Image
-                src="/banner_pragha.png"
+                src="/BotanicalDisplay.png"
                 alt="Happy Pragha customers with herbal ingredients"
-                width={720}
-                height={540}
-                className="h-full w-full object-cover"
+                width={1086}
+                height={1448}
+                className="h-full w-full object-contain"
               />
             </div>
           </FadeInSection>

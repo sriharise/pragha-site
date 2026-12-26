@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pragha website
 
-## Getting Started
+The Pragha website is built with Next.js App Router, React, TypeScript, and Tailwind CSS. It includes product pages, a contact form, and a Netlify Function for sending contact emails.
 
-First, run the development server:
+## Local development
+
+Use Node.js 22 and npm. Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in a browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure these values in a local `.env.local` file and in the Netlify site environment settings. Do not commit secret values.
 
-## Learn More
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Public reCAPTCHA key used by the contact form |
+| `RECAPTCHA_SECRET_KEY` | Server-only reCAPTCHA verification key |
+| `RESEND_API_KEY` | Server-only Resend API key for contact email |
+| `NEXT_PUBLIC_GA_ID` | Optional Google Analytics measurement ID |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional contact endpoint override; set to `/.netlify/functions/send-email` to use the Netlify Function. Defaults to `/api/contact`. |
 
-To learn more about Next.js, take a look at the following resources:
+## Production checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Netlify deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Connect the repository to Netlify, use `npm run build` as the build command, and configure the environment variables above. The repository configures Netlify Functions in `netlify/functions`. Set `NEXT_PUBLIC_CONTACT_ENDPOINT` to `/.netlify/functions/send-email` when the contact form should call that function; otherwise, the Next.js `/api/contact` route is used.

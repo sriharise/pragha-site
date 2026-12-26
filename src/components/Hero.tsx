@@ -1,22 +1,48 @@
-// FILE: src/components/Hero.tsx
-
 import Image from 'next/image';
 import Link from 'next/link';
 import FadeInSection from '@/components/FadeInSection';
 
-const whatsappNumber = '918610437893';
+type PraghaIconName = 'leaf' | 'drop' | 'flask' | 'cart' | 'herbal' | 'poduthalai';
 
-const WhatsAppIcon = () => (
-  <svg className="h-5 w-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-    <path d="M16.001 3.2c-7.072 0-12.8 5.728-12.8 12.8 0 2.256.592 4.464 1.712 6.4L3.2 28.8l6.576-1.664a12.71 12.71 0 0 0 6.224 1.6c7.072 0 12.8-5.728 12.8-12.8 0-7.072-5.728-12.736-12.8-12.736Zm0 23.296a10.42 10.42 0 0 1-5.312-1.456l-.384-.224-3.904.992 1.04-3.808-.224-.4a10.357 10.357 0 0 1-1.536-5.376c0-5.728 4.672-10.4 10.4-10.4 5.728 0 10.4 4.672 10.4 10.4-.032 5.728-4.704 10.272-10.48 10.272Zm6.064-7.776c-.336-.176-1.968-.976-2.272-1.088-.304-.112-.528-.176-.752.176-.224.352-.864 1.088-1.056 1.312-.192.224-.384.256-.72.08-.336-.176-1.424-.52-2.72-1.664-1.008-.896-1.68-2-1.872-2.336-.192-.336-.016-.512.144-.688.144-.144.336-.4.512-.608.176-.208.24-.352.368-.592.128-.24.064-.448-.032-.624-.096-.176-.752-1.808-1.04-2.488-.272-.656-.544-.56-.752-.576-.192-.016-.416-.016-.64-.016a1.232 1.232 0 0 0-.896.416c-.304.336-1.152 1.12-1.152 2.72s1.184 3.168 1.344 3.392c.16.224 2.32 3.552 5.616 4.976.784.336 1.392.544 1.872.704.784.24 1.504.208 2.064.128.64-.096 1.968-.8 2.24-1.6.272-.8.272-1.488.192-1.6-.08-.144-.304-.224-.64-.4Z" />
-  </svg>
+const iconPositions: Record<PraghaIconName, string> = {
+  leaf: '-43px -9px',
+  drop: '-112px -9px',
+  flask: '-169px -8px',
+  cart: '-230px -9px',
+  herbal: '-78px -58px',
+  poduthalai: '-194px -58px',
+};
+
+const smallIconPositions: Record<PraghaIconName, string> = {
+  leaf: '-32px -7px',
+  drop: '-82px -7px',
+  flask: '-124px -6px',
+  cart: '-168px -7px',
+  herbal: '-57px -43px',
+  poduthalai: '-142px -43px',
+};
+
+const PraghaIcon = ({
+  name,
+  small = false,
+  white = false,
+}: {
+  name: PraghaIconName;
+  small?: boolean;
+  white?: boolean;
+}) => (
+  <span
+    className={`block shrink-0 bg-no-repeat ${small ? 'h-9 w-9' : 'h-[52px] w-[52px]'} ${white ? 'brightness-0 invert' : ''}`}
+    style={{
+      backgroundImage: "url('/pragha_icons.png')",
+      backgroundSize: small ? '239px 80px' : '326px 109px',
+      backgroundPosition: small ? smallIconPositions[name] : iconPositions[name],
+    }}
+    aria-hidden="true"
+  />
 );
 
 const Hero = () => {
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    'Hi Pragha team! I would love to place an order for your natural hair oil.'
-  )}`;
-
   return (
     <section id="home" className="relative w-full bg-gradient-to-br from-[#f1f5f4] via-surface to-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
@@ -24,11 +50,11 @@ const Hero = () => {
           <FadeInSection className="order-2 mx-auto w-full max-w-lg lg:order-1">
             <div className="relative">
               <Image
-                src="/productImg.png"
-                alt="Pragha natural hair oil bottle showcased with botanical ingredients"
-                width={720}
-                height={720}
-                className="h-full w-full object-cover"
+                src="/PraghaOilShowcase.png"
+                alt="Pragha Herbal and Poduthalai hair oils displayed together"
+                width={1286}
+                height={1223}
+                className="h-auto w-full object-contain"
                 priority
               />
             </div>
@@ -36,43 +62,66 @@ const Hero = () => {
 
           <FadeInSection
             as="div"
-            className="order-1 flex flex-col items-start gap-8 text-left lg:order-2"
+            className="order-1 flex flex-col items-start gap-5 text-left lg:order-2"
           >
-            <span className="inline-flex items-center rounded-full border border-brand-primary/20 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-brand-primary">
-              Experience Pure Growth
+            <span className="inline-flex items-center rounded-full border border-brand-primary/30 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary sm:tracking-[0.22em]">
+              Herbal Hair Care by Pragha
             </span>
-            <h1 className="font-heading text-4xl font-semibold text-brand-primary sm:text-5xl lg:text-6xl">
-              Your Natural Solution to Dandruff & Hair Fall.
-            </h1>
-            <p className="max-w-xl text-lg text-brand-primary/80">
-              At Pragha, we believe in the power of natural ingredients to transform your hair care routine. Our journey began with a simple yet powerful goal: to create hair oils that not only nourish but also rejuvenate.
+            <div>
+              <h1 className="font-heading text-[clamp(1.75rem,8vw,3rem)] font-bold leading-[1.05] text-brand-primary lg:text-5xl xl:text-6xl">
+                <span className="block whitespace-nowrap">Two Herbal Oils.</span>
+                <span className="block whitespace-nowrap">Complete Hair Care.</span>
+              </h1>
+              <div className="mt-4 h-1.5 w-40 rounded-full bg-gradient-to-r from-brand-secondary via-[#d6a600] to-transparent" aria-hidden />
+            </div>
+            <p className="max-w-xl text-base leading-relaxed text-brand-primary/80 sm:text-lg">
+              Discover Pragha’s herbal hair care range – the All-in-One Herbal Hair Oil for overall nourishment and the Poduthalai Hair Oil for traditional, scalp-friendly care.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-base font-semibold text-white shadow-lg shadow-brand-primary/30 transition hover:bg-brand-teal"
-              >
-                <WhatsAppIcon />
-                Shop Now
-              </a>
+            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex items-center gap-3 rounded-3xl bg-[#eaf5d8] px-4 py-3.5">
+                <PraghaIcon name="herbal" />
+                <div>
+                  <h2 className="font-heading text-lg font-semibold leading-tight text-brand-primary">Herbal Hair Oil</h2>
+                  <p className="mt-1 text-sm leading-snug text-brand-primary/85">All-round nourishment for stronger, fuller hair.</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-3xl bg-[#fff0c8] px-4 py-3.5">
+                <PraghaIcon name="poduthalai" />
+                <div>
+                  <h2 className="font-heading text-lg font-semibold leading-tight text-brand-primary">Poduthalai Hair Oil</h2>
+                  <p className="mt-1 text-sm leading-snug text-brand-primary/85">Traditional care to keep your scalp healthy.</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex w-full flex-col gap-3 sm:flex-row">
               <Link
-                href="/#about"
+                href="/#products"
                 prefetch={false}
-                className="inline-flex items-center justify-center rounded-full border border-brand-primary/20 px-6 py-3 text-base font-semibold text-brand-primary transition hover:border-brand-secondary hover:text-brand-secondary"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0b4a23] px-6 py-3 text-base font-semibold text-white shadow-lg shadow-brand-primary/30 transition hover:bg-brand-teal"
               >
-                Explore Ingredients
+                <PraghaIcon name="cart" small white />
+                Shop Our Hair Oils
+              </Link>
+              <Link
+                href="/#benefits"
+                prefetch={false}
+                className="inline-flex items-center justify-center rounded-full border border-brand-primary/40 bg-white/70 px-6 py-3 text-base font-semibold text-brand-primary transition hover:border-brand-secondary hover:text-brand-secondary"
+              >
+                Explore Benefits
               </Link>
             </div>
-            <div className="flex flex-wrap gap-6 text-sm text-brand-primary/70">
-              <div>
-                <p className="text-2xl font-semibold text-brand-secondary">98%</p>
-                <p>Felt softer hair in 4 weeks*</p>
+            <div className="grid w-full grid-cols-3 divide-x divide-brand-primary/25 pt-1 text-center text-xs font-medium leading-snug text-brand-primary/80 sm:text-sm">
+              <div className="flex flex-col items-center gap-1 px-1 sm:px-3">
+                <PraghaIcon name="leaf" small />
+                <span>Natural Ingredients</span>
               </div>
-              <div>
-                <p className="text-2xl font-semibold text-brand-secondary">100%</p>
-                <p>Cold-pressed, clean botanicals</p>
+              <div className="flex flex-col items-center gap-1 px-1 sm:px-3">
+                <PraghaIcon name="drop" small />
+                <span>Cold-Pressed Oils</span>
+              </div>
+              <div className="flex flex-col items-center gap-1 px-1 sm:px-3">
+                <PraghaIcon name="flask" small />
+                <span>No Harmful Additives</span>
               </div>
             </div>
           </FadeInSection>

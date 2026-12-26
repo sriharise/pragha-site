@@ -1,5 +1,3 @@
-// FILE: src/components/ProductShowcase.tsx
-
 import Image from 'next/image';
 import FadeInSection from '@/components/FadeInSection';
 
@@ -15,11 +13,7 @@ type Product = {
   name: string;
   description: string;
   highlights: string[];
-  image: string;
   sizes: SizeOption[];
-  offerClass: string;
-  titleClass: string;
-  ctaClass: string;
 };
 
 const products: Product[] = [
@@ -28,25 +22,17 @@ const products: Product[] = [
     description:
       'A heritage blend of amla, bhringraj, and cold-pressed coconut oil that strengthens roots and boosts circulation for fuller growth.',
     highlights: ['Supports thicker, denser hair over time', 'Deeply nourishes scalp and roots', 'Infused over 72 hours for potent freshness'],
-    image: '/pragha_herbal_hairoil.png',
     sizes: [
       { volume: 'Pragha Herbal Hair Oil - 200 ml', regularPrice: 499, offerPrice: 399 },
-      { volume: 'Pragha Herbal Hair Oil - 100 ml', regularPrice: 279, offerPrice: 222 },
+      { volume: 'Pragha Herbal Hair Oil - 100 ml', regularPrice: 299, offerPrice: 199 },
     ],
-    offerClass: 'text-brand-primary',
-    titleClass: 'text-brand-primary',
-    ctaClass: 'bg-brand-primary hover:bg-brand-teal text-white',
   },
   {
     name: 'Poduthalai Hair Oil',
     description:
       'Formulated with poduthalai, neem, and peppermint to cool irritation, balance sebum, and keep dandruff in check.',
     highlights: ['Targets flakes and itchy scalp fast', 'Lightweight finish ideal for regular use', 'Herbal actives calm and purify the scalp'],
-    image: '/pragha_poduthalai_hairoil.png',
     sizes: [{ volume: 'Pragha Poduthalai Hair Oil - 100 ml', regularPrice: 249, offerPrice: 220 }],
-    offerClass: 'text-amber-700',
-    titleClass: 'text-amber-800',
-    ctaClass: 'bg-amber-700 hover:bg-amber-800 text-white',
   },
 ];
 
@@ -119,6 +105,18 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+const BenefitSprite = ({ index }: { index: number }) => (
+  <span
+    aria-hidden="true"
+    className="h-10 w-10 shrink-0 bg-no-repeat sm:h-12 sm:w-12"
+    style={{
+      backgroundImage: "url('/product-benefits-sprite.png')",
+      backgroundSize: '100% 600%',
+      backgroundPosition: `center ${index * 20}%`,
+    }}
+  />
+);
+
 const ProductShowcase = () => {
   return (
     <section id="products" className="w-full bg-white py-20 sm:py-24">
@@ -145,69 +143,149 @@ const ProductShowcase = () => {
               <FadeInSection
                 key={product.name}
                 as="article"
-                className="flex h-full flex-col rounded-3xl border border-brand-primary/10 bg-surface p-6 shadow-lg shadow-brand-primary/5"
+                className={
+                  product.name === 'Herbal Hair Oil'
+                    ? 'relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#a5c964] bg-[#f4f9d8] shadow-xl shadow-brand-primary/10'
+                    : 'relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#e8a64e]/70 bg-[#fff8ef] shadow-xl shadow-amber-900/10'
+                }
               >
-                <div className="relative overflow-hidden rounded-2xl bg-white">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={420}
-                    height={520}
-                    className="h-64 w-full object-cover"
-                  />
-                </div>
+                {product.name === 'Herbal Hair Oil' ? (
+                  <div
+                    className="relative isolate flex flex-1 flex-col overflow-hidden bg-gradient-to-br from-[#f2f8d3] via-[#fffef4] to-[#e9f4c0]"
+                  >
+                    <div className="pointer-events-none absolute -right-20 -top-16 h-44 w-64 rotate-12 rounded-[50%] bg-[#cbe58b]/55 blur-2xl" aria-hidden />
+                    <Image
+                      src="/RedOfferBanner.png"
+                      alt="Limited offer"
+                      width={1538}
+                      height={1022}
+                      className="absolute right-0 top-0 z-20 h-auto w-24 sm:w-32"
+                    />
+                    <div className="relative z-10 grid flex-1 grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center gap-2 px-3 pb-4 pt-4 sm:gap-4 sm:px-5 sm:pb-5 sm:pt-5">
+                      <div className="relative flex min-h-60 items-center justify-center sm:min-h-[25rem]">
+                        <Image
+                          src="/herbal-bottle-art.png"
+                          alt="Pragha Herbal Hair Oil bottles with fresh botanicals"
+                          width={665}
+                          height={887}
+                          sizes="(max-width: 640px) 42vw, (max-width: 1024px) 26vw, 20vw"
+                          className="h-full max-h-[27rem] w-full object-contain object-center"
+                        />
+                      </div>
 
-                <div className="mt-6 flex flex-1 flex-col">
-                  <h3 className={`font-heading text-2xl ${product.titleClass}`}>{product.name}</h3>
-                  <p className="mt-3 text-base text-brand-primary/75">{product.description}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-brand-primary/70">
-                    {product.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-2">
-                        <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-brand-secondary" aria-hidden />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 space-y-2 text-sm text-brand-primary/75">
-                    {product.sizes.map((size) => {
-                      const isHerbal200mlOffer =
-                        product.name === 'Herbal Hair Oil' && size.volume.includes('200 ml');
+                      <div className="flex min-w-0 flex-col justify-center pb-2 pt-12 text-[#173d1d] sm:pb-4 sm:pt-16">
+                        <h3 className="font-heading text-xl font-bold leading-[1.02] tracking-tight text-[#123e1e] sm:text-3xl lg:text-[2.1rem]">
+                          Herbal Hair Oil
+                        </h3>
+                        <div className="mt-2 h-1 w-16 rounded-full bg-[#6d9e29] sm:mt-3 sm:w-20" aria-hidden />
+                        <p className="mt-3 text-xs leading-relaxed text-[#263b24] sm:mt-4 sm:text-base sm:leading-6">
+                          {product.description}
+                        </p>
+                        <ul className="mt-3 space-y-2 sm:mt-5 sm:space-y-3">
+                          {product.highlights.map((highlight, index) => (
+                            <li key={highlight} className="flex items-center gap-2 text-[11px] font-medium leading-snug text-[#1f3020] sm:gap-3 sm:text-sm">
+                              <BenefitSprite index={index} />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
 
-                      return (
-                        <div key={size.volume} className="space-y-2">
-                          {isHerbal200mlOffer && (
-                            <div className="flex justify-end">
-                              <span className="inline-flex animate-pulse items-center rounded-full bg-red-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-red-500/30">
-                                Limited Offer
-                              </span>
+                    <div className="relative z-10 px-3 pb-4 sm:px-4 sm:pb-5">
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {product.sizes.map((size) => (
+                          <div key={size.volume} className="flex min-h-20 items-center justify-between gap-2 rounded-2xl border border-[#b5d875] bg-white/75 px-3 py-3 shadow-sm shadow-[#708e39]/10 sm:px-4">
+                            <div className="min-w-0">
+                              <p className="whitespace-nowrap text-[9px] font-medium leading-tight text-[#173922] sm:text-xs">Pragha Herbal Hair Oil</p>
+                              <p className="mt-1 text-xl font-bold leading-none text-[#173922] sm:text-2xl">{size.volume.replace('Pragha Herbal Hair Oil - ', '')}</p>
                             </div>
-                          )}
-                          <div className="flex items-baseline justify-between rounded-xl bg-white/90 px-3 py-3 shadow-sm">
-                            <span className="font-semibold text-brand-primary">{size.volume}</span>
-                            <div className="flex items-baseline gap-2">
-                              <span className="text-xs text-brand-primary/50 line-through sm:text-sm">
-                                ₹{size.regularPrice}
-                              </span>
-                              <span className={`text-lg font-semibold sm:text-xl ${product.offerClass}`}>
-                                ₹{size.offerPrice}
-                              </span>
+                            <div className="shrink-0 border-l border-[#b5d875] pl-2 text-right sm:pl-3">
+                              <p className="text-xs text-[#5b523c] line-through sm:text-sm">₹{size.regularPrice}</p>
+                              <p className="mt-1 rounded-xl bg-[#205b20] px-2 py-1.5 text-lg font-bold leading-none text-white sm:px-3 sm:text-2xl">₹{size.offerPrice}</p>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                        ))}
+                      </div>
 
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-md transition duration-200 ${product.ctaClass}`}
-                >
-                  <WhatsAppIcon />
-                  Order on WhatsApp
-                </a>
+                      <div className="mt-4 flex justify-center">
+                        <a
+                          href={whatsappLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#205b20] px-4 py-3 text-center text-sm font-semibold text-white shadow-md shadow-[#254b19]/20 transition hover:bg-[#174a1a] focus:outline-none focus:ring-2 focus:ring-[#a5c964] focus:ring-offset-2 focus:ring-offset-[#f4f9d8] sm:py-4 sm:text-lg"
+                        >
+                          <WhatsAppIcon />
+                          Order on WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <Image
+                      src="/RedOfferBanner.png"
+                      alt="Limited offer"
+                      width={1538}
+                      height={1022}
+                      className="absolute right-0 top-0 z-20 h-auto w-24 sm:w-32"
+                    />
+
+                    <div className="relative grid flex-1 grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] gap-2 px-3 pb-5 pt-4 sm:gap-4 sm:px-5 sm:pb-6 sm:pt-5">
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#f7c47b]/35 to-transparent" aria-hidden />
+                      <div className="relative flex min-h-64 items-center justify-center sm:min-h-80">
+                        <Image
+                          src="/poduthalai-bottle-art.png"
+                          alt="Pragha Poduthalai Hair Oil bottle with fresh herbs"
+                          width={630}
+                          height={1024}
+                          sizes="(max-width: 640px) 38vw, (max-width: 1024px) 28vw, 20vw"
+                          className="h-full max-h-[27rem] w-full object-contain object-center"
+                        />
+                      </div>
+
+                      <div className="relative z-10 flex min-w-0 flex-col justify-center py-2 text-[#42200e] sm:py-4">
+                        <h3 className="mt-12 font-heading text-[1.8rem] font-bold leading-[1.02] tracking-tight text-[#48200b] sm:mt-16 sm:text-4xl">
+                          Poduthalai<br />Hair Oil
+                        </h3>
+                        <div className="mt-2 h-1 w-20 rounded-full bg-[#e87912] sm:mt-3" aria-hidden />
+                        <p className="mt-3 text-xs leading-relaxed text-[#493a30] sm:mt-4 sm:text-base sm:leading-6">
+                          {product.description}
+                        </p>
+                        <ul className="mt-3 space-y-2 sm:mt-5 sm:space-y-2.5">
+                          {product.highlights.map((highlight, index) => (
+                            <li key={highlight} className="flex items-center gap-2 rounded-xl bg-white/65 px-2 py-1.5 text-[11px] font-medium leading-snug text-[#493a30] sm:gap-3 sm:px-2.5 sm:py-2 sm:text-sm">
+                              <BenefitSprite index={index + 3} />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="relative z-10 px-3 pb-4 sm:px-5 sm:pb-5">
+                      {product.sizes.map((size) => (
+                        <div key={size.volume} className="flex min-h-16 items-center justify-between gap-2 rounded-2xl border border-[#e8a64e] bg-white/85 px-3 py-3 shadow-sm sm:min-h-[4.5rem] sm:px-4">
+                          <span className="min-w-0 text-xs font-semibold leading-tight text-[#48200b] sm:text-base">{size.volume}</span>
+                          <div className="flex shrink-0 items-center gap-2 border-l border-[#e8a64e] pl-2 sm:gap-3 sm:pl-4">
+                            <span className="text-xs text-stone-500 line-through sm:text-sm">₹{size.regularPrice}</span>
+                            <span className="rounded-lg bg-[#e8750b] px-2.5 py-1.5 text-lg font-bold leading-none text-white shadow-sm sm:px-4 sm:text-2xl">₹{size.offerPrice}</span>
+                          </div>
+                        </div>
+                      ))}
+
+                      <a
+                        href={whatsappLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ef7a0a] to-[#c94c06] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-orange-900/15 transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#f4a44e] focus:ring-offset-2 focus:ring-offset-[#fff8ef] sm:mt-4 sm:text-base"
+                      >
+                        <WhatsAppIcon />
+                        Order on WhatsApp
+                      </a>
+                    </div>
+                  </>
+                )}
               </FadeInSection>
             );
           })}

@@ -1,5 +1,3 @@
-// FILE: src/components/FadeInSection.tsx
-
 'use client';
 
 import { useEffect, useRef } from 'react';

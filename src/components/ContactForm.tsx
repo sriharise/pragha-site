@@ -1,5 +1,3 @@
-// FILE: src/components/ContactForm.tsx
-
 'use client';
 
 import { useRef, useState } from 'react';

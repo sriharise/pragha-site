@@ -1,5 +1,3 @@
-// src/app/page.tsx
-
 import Hero from '@/components/Hero';
 import Benefits from '@/components/Benefits';
 import AboutSection from '@/components/AboutSection';

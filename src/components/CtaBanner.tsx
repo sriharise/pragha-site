@@ -1,5 +1,3 @@
-// FILE: src/components/CtaBanner.tsx
-
 import FadeInSection from '@/components/FadeInSection';
 
 const whatsappNumber = '918610437893';
@@ -27,17 +25,17 @@ const CtaBanner = () => {
               WhatsApp Concierge
             </p>
             <h3 className="mt-3 font-heading text-3xl text-white">
-              Ready for glossy, healthy hair?
+              Nature&apos;s Care, In Every Drop.
             </h3>
             <p className="mt-2 text-base text-white/70">
-              Tap below and our specialists will help you craft the perfect Pragha ritual in minutes.
+              Explore Pragha&apos;s natural hair oil range and bring the goodness of traditional herbal care into your everyday routine.
             </p>
           </div>
           <a
             href={whatsappLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-secondary px-6 py-3 text-base font-semibold text-brand-primary shadow-lg shadow-brand-secondary/40 transition hover:bg-white"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand-secondary px-6 py-3 text-base font-semibold text-brand-primary shadow-lg shadow-brand-secondary/40 transition hover:bg-white"
           >
             <WhatsAppIcon />
             Chat on WhatsApp

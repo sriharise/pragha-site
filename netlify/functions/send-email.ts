@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from "@netlify/functions";
 import { Resend } from 'resend';
+import { escapeHtml, validateContactSubmission } from '../../src/lib/contact';
 
 const handler: Handler = async (event: HandlerEvent) => {
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -32,28 +33,27 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 
   try {
-    const body = JSON.parse(event.body || '{}');
-    const { name, email, message, recaptchaToken } = body;
-
-    if (!recaptchaToken) {
-      return { statusCode: 400, body: JSON.stringify({ message: 'reCAPTCHA token is missing.' }) };
+    const submission = validateContactSubmission(JSON.parse(event.body || '{}'));
+    if (!submission.valid) {
+      return { statusCode: 400, body: JSON.stringify({ message: submission.message }) };
     }
+    const { name, email, message, recaptchaToken } = submission.data;
 
     const recaptchaResponse = await fetch('https://www.google.com/recaptcha/api/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `secret=${recaptchaSecret}&response=${recaptchaToken}`,
+      body: new URLSearchParams({ secret: recaptchaSecret, response: recaptchaToken }),
     });
-    
+
+    if (!recaptchaResponse.ok) {
+      return { statusCode: 502, body: JSON.stringify({ message: 'reCAPTCHA verification is temporarily unavailable.' }) };
+    }
+
     const recaptchaData = await recaptchaResponse.json();
 
     if (!recaptchaData.success) {
       return { statusCode: 400, body: JSON.stringify({ message: 'reCAPTCHA verification failed.' }) };
     }
-    if (!name || !email || !message) {
-      return { statusCode: 400, body: JSON.stringify({ message: 'Missing required fields' }) };
-    }
-
     const { error } = await resend.emails.send({
       from: 'Pragha Organics Website <contact@emails.pragha.in>',
       to: 'praghaorganics@gmail.com',
@@ -61,10 +61,10 @@ const handler: Handler = async (event: HandlerEvent) => {
       replyTo: email,
       html: `
         <p>You have a new contact form submission:</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p>${escapeHtml(message).replace(/\r?\n/g, '<br>')}</p>
       `,
     });
 

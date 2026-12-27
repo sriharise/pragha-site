@@ -63,7 +63,7 @@ const Footer = () => {
             <div>
               <p className="font-heading text-[1.36rem]">Pragha</p>
               <p className="text-[0.61rem] tracking-[0.35em] text-brand-secondary">
-                ...pure, as its powerful
+                ...farm to roots of hair
               </p>
             </div>
           </div>

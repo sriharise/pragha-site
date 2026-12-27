@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Terms and Conditions',
+  description: 'Review the terms for ordering Pragha herbal hair care products and using the Pragha website.',
+  alternates: { canonical: '/terms' },
+};
 
 const TermsPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {

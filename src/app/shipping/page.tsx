@@ -1,3 +1,11 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Shipping and Returns',
+  description: 'Learn about Pragha order processing, shipping across India, delivery timelines, and return support.',
+  alternates: { canonical: '/shipping' },
+};
+
 const ShippingPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {
     month: 'long',

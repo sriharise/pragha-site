@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { escapeHtml, validateContactSubmission } from '@/lib/contact';
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
@@ -19,27 +20,26 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json();
-    const { name, email, message, recaptchaToken } = body ?? {};
-
-    if (!recaptchaToken) {
-      return NextResponse.json({ message: 'reCAPTCHA token is missing.' }, { status: 400 });
+    const submission = validateContactSubmission(await request.json());
+    if (!submission.valid) {
+      return NextResponse.json({ message: submission.message }, { status: 400 });
     }
+    const { name, email, message, recaptchaToken } = submission.data;
 
     const recaptchaResponse = await fetch('https://www.google.com/recaptcha/api/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `secret=${recaptchaSecret}&response=${recaptchaToken}`,
+      body: new URLSearchParams({ secret: recaptchaSecret, response: recaptchaToken }),
     });
+
+    if (!recaptchaResponse.ok) {
+      return NextResponse.json({ message: 'reCAPTCHA verification is temporarily unavailable.' }, { status: 502 });
+    }
 
     const recaptchaData = await recaptchaResponse.json();
 
     if (!recaptchaData.success) {
       return NextResponse.json({ message: 'reCAPTCHA verification failed.' }, { status: 400 });
-    }
-
-    if (!name || !email || !message) {
-      return NextResponse.json({ message: 'Missing required fields.' }, { status: 400 });
     }
 
     const resend = new Resend(resendApiKey);
@@ -50,10 +50,10 @@ export async function POST(request: Request) {
       replyTo: email,
       html: `
         <p>You have a new contact form submission:</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p>${escapeHtml(message).replace(/\r?\n/g, '<br>')}</p>
       `,
     });
 

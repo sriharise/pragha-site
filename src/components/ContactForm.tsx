@@ -84,6 +84,7 @@ const ContactForm = ({
             name="name"
             id="name"
             autoComplete="name"
+            maxLength={120}
             required
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -98,6 +99,7 @@ const ContactForm = ({
             name="email"
             id="email"
             autoComplete="email"
+            maxLength={254}
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -113,6 +115,7 @@ const ContactForm = ({
             name="message"
             id="message"
             rows={4}
+            maxLength={5000}
             required
             value={message}
             onChange={(event) => setMessage(event.target.value)}

@@ -12,15 +12,6 @@ export const metadata: Metadata = {
   },
   description:
     "Discover Pragha's heritage-inspired hair oils that nourish roots, calm dandruff, and restore luxurious shine using freshly infused botanicals.",
-  keywords: [
-    'Pragha hair oil',
-    'natural hair oil India',
-    'herbal hair growth oil',
-    'poduthalai oil',
-    'dandruff control remedy',
-    'ayurvedic hair care',
-    'botanical scalp treatment',
-  ],
   category: 'beauty',
   authors: [{ name: 'Pragha Organics Team', url: 'https://www.pragha.in' }],
   creator: 'Pragha Organics',
@@ -38,10 +29,10 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Pragha hair oil bottle surrounded by botanical ingredients',
+        url: '/PraghaOilShowcase.png',
+        width: 1286,
+        height: 1223,
+        alt: 'Pragha Herbal and Poduthalai hair oils displayed together',
       },
     ],
   },
@@ -50,9 +41,12 @@ export const metadata: Metadata = {
     title: 'Pragha | Natural Hair Oil for Growth & Dandruff Control',
     description:
       'Experience naturally stronger, shinier hair with Pragha’s botanically infused oils for growth and dandruff relief.',
-    creator: '@PraghaOrganics',
-    site: '@PraghaOrganics',
-    images: ['/twitter-image.png'],
+    images: [
+      {
+        url: '/PraghaOilShowcase.png',
+        alt: 'Pragha Herbal and Poduthalai hair oils displayed together',
+      },
+    ],
   },
   robots: {
     index: true,
@@ -65,10 +59,28 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
+};
+
+const organizationStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'OnlineStore',
+  name: 'Pragha Organics',
+  url: 'https://www.pragha.in',
+  logo: 'https://www.pragha.in/logo.png',
+  areaServed: {
+    '@type': 'Country',
+    name: 'India',
   },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: '+918610437893',
+    email: 'praghaorganics@gmail.com',
+  },
+  sameAs: [
+    'https://www.instagram.com/praghanaturals/',
+    'https://www.facebook.com/praghaorganics/',
+  ],
 };
 
 
@@ -80,6 +92,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-sans bg-surface text-brand-primary antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationStructuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <GoogleAnalytics />
         <Header />
         <main className="min-h-screen w-full">

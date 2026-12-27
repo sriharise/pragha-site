@@ -1,3 +1,11 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Read how Pragha collects, uses, and protects personal information submitted through the website.',
+  alternates: { canonical: '/privacy' },
+};
+
 const PrivacyPage = () => {
   const updatedDate = new Intl.DateTimeFormat('en-IN', {
     month: 'long',

@@ -30,7 +30,7 @@ const ShippingPage = () => {
             <h2 className="font-heading text-2xl text-brand-primary">Shipping Timeline</h2>
             <p>
               Orders are processed within 24 hours, freshly crafted, and dispatched via trusted courier partners. Most
-              deliveries arrive within 3–7 business days; remote locations may require an additional 1–2 days.
+              deliveries arrive within 5–7 business days across India.
             </p>
           </section>
 

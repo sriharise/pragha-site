@@ -80,7 +80,7 @@ const faqs = [
   {
     question: 'How long does delivery take after placing an order?',
     answer:
-      'Orders are processed within 24 hours and delivered in 3–7 business days depending on location—rural areas may take slightly longer.',
+      'Orders are processed within 24 hours and delivered within 5–7 business days across India.',
   },
   {
     question: 'Do you offer free shipping?',
@@ -292,7 +292,7 @@ const ProductShowcase = () => {
         </div>
 
         <FadeInSection as="p" className="mt-10 text-sm text-brand-primary/60">
-          Prices include shipping. Orders are prepared fresh and delivered within 5–7 working days across India.
+          Prices include shipping. Orders are prepared fresh and delivered within 5–7 business days across India.
         </FadeInSection>
 
         <FadeInSection
